@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gehlot Cement Suppliers | Balotra</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=portal1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -30,7 +30,7 @@
         <a href="#contact">Contact</a>
     </nav>
 
-    <button class="outline-btn" onclick="openLogin()">Login ↗</button>
+    <button class="outline-btn" data-login>Login ↗</button>
 </header>
 
 <!-- HERO SECTION -->
@@ -66,7 +66,7 @@
     <div class="hero-image">
         <div class="image-glow"></div>
 
-        <img src="assets/mukesh-gehlot.jpg" alt="Mukesh Gehlot">
+        <img src="mukesh-gehlot.jpg" alt="Mukesh Gehlot">
 
         <div class="owner-card">
             <div class="online-dot"></div>
@@ -129,7 +129,7 @@
             <h3>Dealer-specific pricing</h3>
             <p>Login to check your individual rates.</p>
         </div>
-        <button class="secondary-btn" onclick="openLogin()">Dealer Login ↗</button>
+        <button class="secondary-btn" data-login>Dealer Login ↗</button>
     </div>
 </section>
 
@@ -164,7 +164,7 @@
 
 <section class="about-section" id="about">
     <div class="about-photo">
-        <img src="assets/mukesh-gehlot.jpg" alt="Mukesh Gehlot">
+        <img src="mukesh-gehlot.jpg" alt="Mukesh Gehlot">
     </div>
 
     <div class="about-content">
@@ -233,68 +233,65 @@
 </footer>
 
 <!-- LOGIN MODAL -->
-
-<div class="modal" id="loginModal">
+<dialog class="modal" id="loginModal" aria-labelledby="loginTitle">
     <div class="modal-content">
-        <button class="close-btn" onclick="closeLogin()">×</button>
-
+        <button class="close-btn" data-close aria-label="Close login">×</button>
         <div class="tag">BUSINESS ACCESS</div>
-        <h2>WELCOME <span>BACK.</span></h2>
-
+        <h2 id="loginTitle">WELCOME <span>BACK.</span></h2>
         <form id="loginForm">
-            <label>Login Type</label>
-            <select id="loginRole">
-                <option value="admin">Owner / Admin</option>
-                <option value="dealer">Sub Dealer</option>
-            </select>
-
-            <label>Username</label>
-            <input id="username" required placeholder="Enter username">
-
-            <label>Password</label>
-            <input id="password" type="password" required placeholder="Enter password">
-
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false"
+                   required maxlength="64" placeholder="Enter username">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+            <p role="alert" id="loginError"></p>
             <button class="primary-btn" type="submit">LOGIN ↗</button>
         </form>
-
-        <p class="demo-note">Local demo credentials are mentioned in the setup instructions.</p>
+        <p class="access-note">For the owner and authorised sub dealers only.</p>
     </div>
-</div>
+</dialog>
 
-<!-- DASHBOARD MODAL -->
-
-<div class="modal" id="dashboardModal">
+<dialog class="modal" id="dashboardModal" aria-labelledby="dashboardTitle">
     <div class="modal-content dashboard">
-        <button class="close-btn" onclick="closeDashboard()">×</button>
-
+        <button class="close-btn" data-close aria-label="Close dashboard">×</button>
         <div class="tag">GEHLOT CEMENT / DASHBOARD</div>
         <h2 id="dashboardTitle">DASHBOARD</h2>
         <p id="dashboardMessage"></p>
+        <div class="portal-tools">
+            <button class="secondary-btn" id="refresh">Refresh ↻</button>
+            <button class="secondary-btn" id="logout">Logout</button>
+        </div>
+        <p id="status" role="status"></p>
 
-        <div id="adminPanel">
+        <div id="adminPanel" hidden>
+            <details id="accounts">
+                <summary>Manage sub dealers</summary>
+                <form id="dealerForm" autocomplete="off">
+                    <label for="dealerUser" id="dealerHeading">New dealer username</label>
+                    <input id="dealerUser" placeholder="e.g. balotra01" required minlength="3" maxlength="32"
+                           autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,31}">
+                    <label for="dealerPassword" id="passwordLabel">Password (at least 12 characters)</label>
+                    <input type="password" id="dealerPassword" autocomplete="new-password" minlength="12" maxlength="72" required>
+                    <div class="portal-tools">
+                        <button class="primary-btn" id="saveDealer">CREATE DEALER</button>
+                        <button class="secondary-btn" type="button" id="cancelEdit" hidden>Cancel</button>
+                    </div>
+                </form>
+                <div id="dealerList"></div>
+            </details>
             <h3>Update Dealer Rate</h3>
-
             <form id="rateForm">
-                <input id="dealerName" placeholder="Dealer Username" required>
-                <select id="rateProduct">
-                    <option>Wonder Cement</option>
-                    <option>Wonder OPC</option>
-                    <option>Wonder PPC</option>
-                </select>
-                <input id="ratePrice" type="number" min="0" placeholder="Price ₹" required>
+                <select id="dealerName" aria-label="Dealer username" required></select>
+                <select id="rateProduct" aria-label="Cement product" required></select>
+                <input id="ratePrice" type="number" min="0.01" max="999999.99" step="0.01" placeholder="Price ₹" aria-label="Price in rupees" required>
                 <button class="primary-btn">SAVE RATE</button>
             </form>
         </div>
-
         <h3>Available Dealer Rates</h3>
         <div id="rateList"></div>
-
-        <button class="secondary-btn logout-btn" onclick="logout()">Logout</button>
     </div>
-</div>
-
-<div id="toast"></div>
-
-<script src="script.js"></script>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="script.js?v=portal1"></script>
 </body>
 </html>
