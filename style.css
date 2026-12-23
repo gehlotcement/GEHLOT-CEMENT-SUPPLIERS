@@ -513,3 +513,11 @@ dialog.modal, dialog#languageDialog, dialog#productDetailsDialog {
  transform:none !important;
 }
 dialog:not([open]){display:none !important}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,30%);align-items:center;gap:28px}
+.hero .owner-card{display:flex;position:relative;inset:auto;flex-direction:column;justify-self:center;align-self:center;gap:12px;background:transparent;border:0;box-shadow:none;color:#fff;text-align:center;padding:0;max-width:100%}
+.hero .owner-card img{width:clamp(150px,19vw,250px);height:clamp(150px,19vw,250px);object-fit:cover;object-position:center;border-radius:18px;border:3px solid #ffffff38}
+.hero .owner-card strong{font-size:18px;color:#fff}
+.hero .owner-card small{color:#c8d9eb}
+.hero .owner-card svg{display:none}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:22px}.hero .owner-card{justify-self:center;align-self:center}.hero .owner-card img{width:150px;height:150px}}
