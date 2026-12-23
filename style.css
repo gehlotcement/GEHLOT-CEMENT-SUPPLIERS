@@ -461,3 +461,27 @@ body{background:var(--bg)}
 #toast{background:#245a91}
 @media(max-width:700px){.hero{margin:14px var(--side) 0;padding:28px 22px 18px;min-height:365px;gap:30px;border-radius:16px}.quick-access{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:14px}.quick-tile{padding:15px}.quick-tile strong{font-size:14px}.hero .owner-card{align-self:flex-end}.hero h1{font-size:clamp(34px,9vw,48px)}}
 @media(prefers-reduced-motion:reduce){.quick-tile{transition:none}}
+
+/* Match approved dashboard preview */
+:root{--side:max(4vw,(100vw - 1160px)/2);--head:72px}
+.navbar{position:relative;margin:16px var(--side) 0;padding:12px 20px;border-radius:14px;border:1px solid #e0e7ef;height:auto;min-height:68px}
+.logo-icon{background:#142b46;color:#fff;padding:7px;border-radius:9px;width:44px;height:44px}
+.hero{min-height:300px;margin-top:16px;padding:36px 32px;background:#142b46 !important;border-radius:18px}
+.hero::before{display:none}
+.hero h1{font-size:clamp(34px,4.5vw,58px);letter-spacing:-.04em}
+.hero h1 span{color:#fff}
+.hero .tag{color:#b9d0e9}
+.hero .tag::before{display:none}
+.hero .owner-card{display:none}
+.hero-content p{margin:16px 0 22px}
+.quick-access{padding-top:16px;gap:14px}
+.quick-tile{padding:22px;border-radius:13px}
+#products{margin:16px var(--side);padding:26px;background:#fff;border-radius:16px}
+.product-card{background:#f7f9fc;box-shadow:none}
+.about-section{margin:16px var(--side);padding:24px 28px;background:#142b46;border-radius:16px;color:#fff;border:0;grid-template-columns:90px 1fr;gap:24px}
+.about-content p,.about-content .tag,.about-content .text-link{color:#c9d9eb}
+.about-content h2{font-size:26px}
+.about-photo img{width:90px;height:90px;object-fit:cover;border-radius:12px}
+.about-content .tag::before{display:none}
+@media(max-width:850px){nav{inset:100% 0 auto;border-radius:12px;box-shadow:0 8px 20px #142b461a}}
+@media(max-width:700px){.navbar{padding:10px 12px;margin-top:12px}.hero{min-height:0;padding:25px 20px;gap:0}.hero h1{font-size:36px}.quick-access{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-tile{padding:16px}.about-section{grid-template-columns:64px 1fr;padding:18px;gap:14px}.about-photo img{width:64px;height:64px}#products{padding:18px}}
