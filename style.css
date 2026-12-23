@@ -411,3 +411,14 @@ input,select,textarea{background:#fff;color:#22262c;border-color:#cbd0d5}
 footer{background:#fff}
 @media(max-width:850px){nav{background:#fff}}
 @media(max-width:700px){.hero{background-image:linear-gradient(115deg,#15191ef0,#15191e85 70%,#15191e40),url("assets/construction.webp")}.portal-tools>*{max-width:100%}.hero-content{max-width:100%}}
+
+/* Concrete-inspired charcoal hero, no building photograph */
+.hero {
+ background-color:#35383b;
+ background-image:linear-gradient(90deg,rgba(20,23,26,.87),rgba(35,38,41,.40)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23a0a0a0' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+ background-size:cover,220px 220px;
+ background-position:center;
+ background-repeat:no-repeat,repeat;
+}
+.hero-content p{color:#e6e7e8}
+@media(max-width:700px){.hero{background-position:center}}
