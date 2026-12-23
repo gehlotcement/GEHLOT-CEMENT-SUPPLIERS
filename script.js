@@ -4,19 +4,24 @@ const BUSINESS_PHONE = "919414342503";
 // PRODUCTS
 const products = [
     {
-        name: "Wonder Cement",
-        icon: "M7 3h10l-1 3c2 2 3 5 3 9v5l1 1H4l1-1v-5c0-4 1-7 3-9L7 3ZM8 6h8M5.8 11h12.4M5 17h14M10 14h4",
-        description: "For everyday building projects."
+        "name": "Wonder PPC",
+        "description": "Versatile cement for general construction, plastering and lasting durability.",
+        "icon": "M7 3h10l-1 3c2 2 3 5 3 9v5l1 1H4l1-1v-5c0-4 1-7 3-9L7 3ZM8 6h8M5.8 11h12.4M5 17h14"
     },
     {
-        name: "Wonder OPC",
-        icon: "m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5",
-        description: "Ordinary Portland Cement."
+        "name": "Wonder OPC 53 Grade",
+        "description": "High early strength for structural concrete, columns and beams.",
+        "icon": "M7 3h10l-1 3c2 2 3 5 3 9v5l1 1H4l1-1v-5c0-4 1-7 3-9L7 3ZM8 6h8M5.8 11h12.4M5 17h14"
     },
     {
-        name: "Wonder PPC",
-        icon: "M2 10 12 2l10 8M5 8v13h14V8M9 21v-8h6v8",
-        description: "Portland Pozzolana Cement."
+        "name": "Wonder Xtreme",
+        "description": "Premium blended cement for high-strength RCC and slab work.",
+        "icon": "M7 3h10l-1 3c2 2 3 5 3 9v5l1 1H4l1-1v-5c0-4 1-7 3-9L7 3ZM8 6h8M5.8 11h12.4M5 17h14"
+    },
+    {
+        "name": "Wonder Plus",
+        "description": "Premium cement for smooth finishes, improved coverage and durable construction.",
+        "icon": "M7 3h10l-1 3c2 2 3 5 3 9v5l1 1H4l1-1v-5c0-4 1-7 3-9L7 3ZM8 6h8M5.8 11h12.4M5 17h14"
     }
 ];
 
