@@ -180,6 +180,7 @@ Please contact me.
     }
 
     function clearPrivate() {
+        const orderPanel=get("optionalDealerOrder");if(orderPanel){orderPanel.hidden=true;orderPanel.replaceChildren();}
         get("adminPanel").hidden = true;
         get("accounts").open = false;
         get("rateList").replaceChildren();
@@ -228,7 +229,36 @@ Please contact me.
         for (const row of rows) select.add(new Option(row[field], row.id));
         if (rows.some(row => row.id === previous)) select.value = previous;
     }
+    // BEGIN OPTIONAL DEALER ORDER MODULE
+    function renderDealerOrder(me, rates) {
+        const panel = get("optionalDealerOrder");
+        if (!panel) return;
+        if (me.role !== "dealer") { panel.hidden = true; panel.replaceChildren(); return; }
+        const oldProduct = panel.querySelector("select")?.value;
+        const oldQty = panel.querySelector("input")?.value;
+        panel.hidden = false;
+        panel.replaceChildren();
+        panel.append(element("h3","Online Dealer Order"));
+        const own = rates.filter(r=>r.dealer_id===me.id && Number(r.price)>0);
+        if (!own.length) { panel.append(element("p","Order available after your rates are assigned.")); return; }
+        const form = document.createElement("form");
+        const select = document.createElement("select");
+        select.setAttribute("aria-label","Cement product");
+        own.forEach(r=>select.add(new Option((r.cement_products?.name || "Cement")+" – ₹"+r.price,r.id)));
+        if(own.some(r=>r.id===oldProduct)) select.value=oldProduct;
+        const qty=document.createElement("input");
+        qty.type="number";qty.min="1";qty.max="10000";qty.step="1";qty.required=true;qty.value=oldQty||"1";qty.setAttribute("aria-label","Number of bags");
+        const total=element("strong","");
+        const update=()=>{const rate=own.find(r=>r.id===select.value);total.textContent=qty.checkValidity()&&rate?"Estimated total: ₹"+(Number(rate.price)*Number(qty.value)).toLocaleString("en-IN"):"Enter a valid quantity.";};
+        select.onchange=update;qty.oninput=update;
+        const submit=element("button","Send Order on WhatsApp ↗","primary-btn");submit.type="submit";
+        form.append(element("label","Select cement"),select,element("label","Quantity (bags)"),qty,total,submit,element("small","Order request only. Final price, stock and delivery subject to owner confirmation."));
+        form.onsubmit=e=>{e.preventDefault();if(!token||!dashboard.open||busy||!form.reportValidity())return;const rate=own.find(r=>r.id===select.value);if(!rate)return;const message=["नमस्कार मुकेश जी,","मुझे सीमेंट का ऑर्डर देना है।","डीलर: "+me.username,"उत्पाद: "+(rate.cement_products?.name||"Cement"),"मात्रा: "+qty.value+" बैग","प्रति बैग भाव: ₹"+rate.price,"अनुमानित कुल: ₹"+(Number(rate.price)*Number(qty.value)),"कृपया उपलब्धता और डिलीवरी की पुष्टि करें।"].join("\n");window.open("https://wa.me/919414342503?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");};
+        panel.append(form);update();
+    }
+    // END OPTIONAL DEALER ORDER MODULE
     function render({me, dealers, products, rates}) {
+        renderDealerOrder(me,rates);
         const admin = me.role === "admin";
         get("dashboardTitle").textContent = admin ? "OWNER DASHBOARD" : "DEALER DASHBOARD";
         get("dashboardMessage").textContent = admin
