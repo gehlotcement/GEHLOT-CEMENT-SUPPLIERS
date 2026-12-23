@@ -253,7 +253,7 @@ Please contact me.
         select.onchange=update;qty.oninput=update;
         const submit=element("button","Send Order on WhatsApp ↗","primary-btn");submit.type="submit";
         form.append(element("label","Select cement"),select,element("label","Quantity (bags)"),qty,total,submit,element("small","Order request only. Final price, stock and delivery subject to owner confirmation."));
-        form.onsubmit=e=>{e.preventDefault();if(!token||!dashboard.open||busy||!form.reportValidity())return;const rate=own.find(r=>r.id===select.value);if(!rate)return;const message=["नमस्कार मुकेश जी,","मुझे सीमेंट का ऑर्डर देना है।","डीलर: "+me.username,"उत्पाद: "+(rate.cement_products?.name||"Cement"),"मात्रा: "+qty.value+" बैग","प्रति बैग भाव: ₹"+rate.price,"अनुमानित कुल: ₹"+(Number(rate.price)*Number(qty.value)),"कृपया उपलब्धता और डिलीवरी की पुष्टि करें।"].join("\n");window.open("https://wa.me/919414342503?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");};
+        form.onsubmit=e=>{e.preventDefault();if(!token||!dashboard.open||busy||!form.reportValidity())return;const rate=own.find(r=>r.id===select.value);if(!rate)return;const message=["नमस्कार मुकेश जी,","मुझे सीमेंट का ऑर्डर देना है।","डीलर: "+me.username,"उत्पाद: "+(rate.cement_products?.name||"Cement"),"मात्रा: "+qty.value+" बैग","प्रति बैग भाव: ₹"+rate.price,"अनुमानित कुल: ₹"+(Number(rate.price)*Number(qty.value)),"कृपया उपलब्धता और डिलीवरी की पुष्टि करें।"].join("\n");window.open("https://wa.me/917728042503?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");};
         panel.append(form);update();
     }
     // END OPTIONAL DEALER ORDER MODULE
@@ -282,7 +282,7 @@ Please contact me.
                         if (!token || !dashboard.open || busy) return;
                         if (!confirm("क्या आपने "+phone+" नंबर और इस डीलर की WhatsApp अपडेट प्राप्त करने की सहमति की पुष्टि कर ली है?")) return;
                         const lines = assigned.map(rate => "▪️ "+(rate.cement_products?.name || "सीमेंट")+" – ₹"+Number(rate.price).toLocaleString("en-IN"));
-                        const message = ["🏢 *GEHLOT CEMENT SUPPLIERS*","वंडर सीमेंट अधिकृत वितरक, बालोतरा","","🌞 सुप्रभात, प्रिय डीलर साथी!","📅 दिनांक: "+today,"","📢 *आज के सीमेंट के भाव*",...lines,"","सभी भाव प्रति बैग के अनुसार हैं।","ऑर्डर एवं अधिक जानकारी के लिए संपर्क करें।","👤 मुकेश गहलोत","📞 9414342503","📍 समदड़ी रोड, गांधीपुरा, बालोतरा, राजस्थान","","🙏 आपके सहयोग एवं विश्वास के लिए धन्यवाद।","*आपका विश्वास, हमारी पहचान।*"].join("\n");
+                        const message = ["🏢 *GEHLOT CEMENT SUPPLIERS*","वंडर सीमेंट अधिकृत वितरक, बालोतरा","","🌞 सुप्रभात, प्रिय डीलर साथी!","📅 दिनांक: "+today,"","📢 *आज के सीमेंट के भाव*",...lines,"","सभी भाव प्रति बैग के अनुसार हैं।","ऑर्डर एवं अधिक जानकारी के लिए संपर्क करें।","👤 मुकेश गहलोत","📞 7728042503","📍 समदड़ी रोड, गांधीपुरा, बालोतरा, राजस्थान","","🙏 आपके सहयोग एवं विश्वास के लिए धन्यवाद।","*आपका विश्वास, हमारी पहचान।*"].join("\n");
                         window.open("https://wa.me/91"+phone+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
                     }));
                 }
