@@ -422,3 +422,12 @@ footer{background:#fff}
 }
 .hero-content p{color:#e6e7e8}
 @media(max-width:700px){.hero{background-position:center}}
+
+/* Black and red abstract corporate hero */
+.hero {
+ background: linear-gradient(90deg,#101114 0%,#151519 38%,transparent 85%), linear-gradient(135deg,transparent 52%,#8e1724 52%,#b4232c 65%,#491019 65%,#491019 71%,#19191e 71%,#19191e 77%,#721521 77%,#b4232c 100%) !important;
+ background-color:#151519 !important;
+}
+.hero h1 span,.hero .tag{color:#ffb5ae}
+.hero .tag::before{background:#ffb5ae}
+@media(max-width:700px){.hero{background:linear-gradient(110deg,#101114 5%,#151519e8 48%,#15151960 100%),linear-gradient(135deg,#19191e 45%,#b4232c 45%,#721521 65%,#19191e 65%,#19191e 76%,#a51e27 76%) !important}}
