@@ -685,3 +685,53 @@ body:has(dialog[open]) { overflow: hidden; }
     .modal-content input, .modal-content select { font-size: 16px; }
     .dashboard .tag { margin-right: 24px; }
 }
+
+/* Dealer registration uses the existing business access modal. */
+.dealer-rate-box [hidden] { display: none; }
+.switch-access {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+.switch-access button {
+    background: none;
+    color: var(--green);
+    border: none;
+    font-weight: 700;
+    padding-block: 6px;
+}
+.switch-access button:hover { text-decoration: underline; }
+.registration { max-width: 620px; }
+.registration .tag { margin: 0 20px 12px 0; line-height: 1.6; }
+.registration h2 { margin-bottom: 10px; letter-spacing: -1px; }
+.registration-info, #createdMessage, #registerError {
+    line-height: 1.55;
+    color: var(--muted);
+    font-size: 13px;
+}
+.registration-fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+.registration-fields label { display: grid; gap: 7px; font-size: 12px; min-width: 0; }
+.registration-fields input { font-size: 14px; padding: 12px; }
+.registration-wide { grid-column: 1 / -1; }
+#usernameHint { color: var(--muted); font-size: 11px; line-height: 1.45; }
+#createdMessage { color: var(--green); }
+#registerError { color: #ffac9d; }
+.dealer-info small { font-size: 12px; }
+.dealer-info .self-registered, #dealerCheck { color: #f8ce83; line-height: 1.55; }
+@media (max-width: 560px) {
+    .registration-fields { grid-template-columns: minmax(0,1fr); }
+    .registration-fields input { font-size: 16px; }
+    .registration h2 { font-size: 25px; }
+    .registration .tag { letter-spacing: 1.5px; }
+    .rate-item > .dealer-info { flex-basis: 100%; }
+}

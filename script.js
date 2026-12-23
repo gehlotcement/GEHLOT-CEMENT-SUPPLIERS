@@ -82,6 +82,8 @@ Please contact me.
     const publicKey = "sb_publishable_7OoZdom2Eb7jM5NDlKAcAg_xlgPBZqB";
     const get = id => document.getElementById(id);
     const login = get("loginModal"), dashboard = get("dashboardModal");
+    const registration = get("registerModal"), registerForm = get("registerForm");
+    const publicRegister = document.querySelector(".dealer-rate-box [data-register]");
     const entries = document.querySelectorAll("[data-login]");
     const loginForm = get("loginForm"), dealerForm = get("dealerForm");
     const rateForm = get("rateForm"), status = get("status");
@@ -146,6 +148,8 @@ Please contact me.
         get("dealerList").replaceChildren();
         get("dashboardMessage").textContent = "";
         get("dashboardTitle").textContent = "DASHBOARD";
+        dealer.onchange = null;
+        get("dealerCheck").textContent = "";
         dealer.replaceChildren();
         product.replaceChildren();
         rateForm.reset();
@@ -161,6 +165,7 @@ Please contact me.
         busy = false;
         dashboard.close();
         clearPrivate();
+        publicRegister.hidden = false;
         entries[0].textContent = "Login ↗";
         entries[1].textContent = "Dealer Login ↗";
         if (message) notify(message);
@@ -194,13 +199,30 @@ Please contact me.
         const names = new Map(dealers.map(row => [row.id, row.username]));
         if (admin) {
             options(dealer, dealers, "username", "Choose dealer");
+            dealer.onchange = () => {
+                const contact = dealers.find(row => row.id === dealer.value)?.contact;
+                get("dealerCheck").textContent = contact
+                    ? contact.shop_name + " · " + contact.city + " · " + contact.full_name + " · " + contact.phone +
+                    " — Self-registered. Confirm the dealer’s identity before sharing rates." : "";
+            };
+            dealer.onchange();
             options(product, products, "name", "Choose product");
             const list = get("dealerList");
             list.replaceChildren();
             if (!dealers.length) list.append(element("p","Create your first dealer above.","access-note"));
             for (const row of dealers) {
                 const item = element("div", "", "rate-item");
-                item.append(element("strong", row.username),
+                const info = element("div", "", "dealer-info");
+                info.append(element("strong", row.username));
+                if (row.contact) {
+                    const {full_name, shop_name, city, phone} = row.contact;
+                    info.append(
+                        element("small", shop_name + " · " + city),
+                        element("small", full_name + " · " + phone),
+                        element("small", "Self-registered · Mobile unverified", "self-registered")
+                    );
+                }
+                item.append(info,
                     button("Edit", () => edit(row)),
                     button("Delete", () => {
                         if (confirm("Permanently delete " + row.username + " and all their rates?")) {
@@ -227,6 +249,7 @@ Please contact me.
             if (admin) {
                 item.append(button("Edit", () => {
                     dealer.value = row.dealer_id;
+                    dealer.onchange?.();
                     product.value = row.product_id;
                     get("ratePrice").value = row.price;
                     get("ratePrice").focus();
@@ -280,7 +303,10 @@ Please contact me.
             await request(action, data);
             if (version !== revision) return;
             if (["create", "update"].includes(action) || (action === "delete" && data.id === editing)) edit();
-            if (action === "saveRate") rateForm.reset();
+            if (action === "saveRate") {
+                rateForm.reset();
+                get("dealerCheck").textContent = "";
+            }
         } catch (error) {
             if (version === revision) handleError(error);
             return;
@@ -296,12 +322,87 @@ Please contact me.
         dashboard.querySelector(".modal-content").scrollTop = 0;
         reload();
     }
-    entries.forEach(entry => entry.onclick = () => {
+    function openLogin(created = "") {
         if (token) return showDashboard();
         get("loginError").textContent = "";
+        get("createdMessage").textContent = created
+            ? "Account created. Enter your password to log in." : "";
+        if (created) get("username").value = created;
         login.showModal();
-        get("username").focus();
+        get(created ? "password" : "username").focus();
+    }
+    function openRegister() {
+        if (token || registration.open || loginForm.querySelector("button").disabled) return;
+        login.close();
+        get("registerError").textContent = "";
+        registration.showModal();
+        registration.querySelector(".modal-content").scrollTop = 0;
+        get("regFullName").focus({preventScroll:true});
+    }
+    entries.forEach(entry => entry.onclick = () => openLogin());
+    document.querySelectorAll("[data-register]").forEach(entry => entry.onclick = openRegister);
+    get("backToLogin").onclick = () => {
+        registration.close();
+        openLogin();
+    };
+    registerForm.onsubmit = async event => {
+        event.preventDefault();
+        const submit = registerForm.querySelector("button");
+        if (submit.disabled) return;
+        const message = get("registerError");
+        const username = get("regUsername").value.trim().toLowerCase();
+        const phone = get("regPhone").value.replace(/[\s()-]/g,"").replace(/^(?:\+91|91)(?=\d{10}$)/,"");
+        const password = get("regPassword").value;
+        message.textContent = "";
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+            message.textContent = "Enter a 10-digit Indian mobile number.";
+            return;
+        }
+        if (!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(username)) {
+            message.textContent = "Choose a username matching the rules above.";
+            return;
+        }
+        if (password !== get("regConfirm").value) {
+            message.textContent = "The passwords do not match. Enter them again.";
+            get("regConfirm").value = "";
+            get("regConfirm").focus();
+            return;
+        }
+        if (password.trim().length < 12 || new TextEncoder().encode(password).length > 72) {
+            message.textContent = "Use at least 12 characters and at most 72 bytes.";
+            return;
+        }
+        const version = ++revision;
+        submit.disabled = true;
+        get("backToLogin").disabled = true;
+        submit.textContent = "CREATING ACCOUNT…";
+        try {
+            const result = await request("register", {
+                fullName:get("regFullName").value.trim(), shopName:get("regShop").value.trim(),
+                city:get("regCity").value.trim(), phone, username, password
+            }, "");
+            if (!result.ok) throw new Error("Could not create the account.");
+            if (version !== revision || !registration.open) return;
+            registration.close();
+            openLogin(username);
+        } catch (error) {
+            if (version === revision && registration.open) message.textContent = error.message;
+        } finally {
+            submit.disabled = false;
+            get("backToLogin").disabled = false;
+            submit.textContent = "CREATE DEALER ACCOUNT ↗";
+        }
+    };
+    registration.onclose = () => {
+        if (registration.open) return;
+        registerForm.reset();
+        if (location.hash === "#register") history.replaceState(null,"",location.pathname + location.search);
+    };
+    window.addEventListener("hashchange", () => {
+        if (location.hash === "#register") openRegister();
+        else if (registration.open) registration.close();
     });
+    if (location.hash === "#register") openRegister();
     loginForm.onsubmit = async event => {
         event.preventDefault();
         const submit = loginForm.querySelector("button");
@@ -309,6 +410,7 @@ Please contact me.
         const version = ++revision;
         submit.disabled = true;
         submit.textContent = "SIGNING IN…";
+        get("createdMessage").textContent = "";
         get("loginError").textContent = "";
         try {
             const session = await request("login", {username:get("username").value, password:get("password").value});
@@ -320,6 +422,7 @@ Please contact me.
             expiryTimer = setTimeout(() => endSession("Session expired. Log in again."), session.expires * 1000 - Date.now());
             login.close();
             loginForm.reset();
+            publicRegister.hidden = true;
             entries.forEach(entry => entry.textContent = "Dashboard ↗");
             showDashboard();
         } catch (error) {
@@ -352,11 +455,11 @@ Please contact me.
             notify("Signed out here. Server logout could not be confirmed.");
         }
     };
-    for (const dialog of [login,dashboard]) {
+    for (const dialog of [login,dashboard,registration]) {
         dialog.querySelector("[data-close]").onclick = () => dialog.close();
         dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
     }
-    login.onclose = () => { get("password").value = ""; };
+    login.onclose = () => { if (!login.open) get("password").value = ""; };
     dashboard.onclose = () => {
         if (!dashboard.open) {
             clearPrivate();
