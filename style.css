@@ -498,3 +498,18 @@ body{background:var(--bg)}
 .detail-eyebrow{font-size:11px;letter-spacing:.12em;font-weight:700;color:#245a91;padding-right:25px}
 #detailClose{position:absolute;right:12px;top:12px;border:0;background:#edf2f7;color:#142b46;border-radius:50%;width:34px;height:34px;font-size:23px;cursor:pointer}
 #detailEnquiry{background:#142b46;color:white;text-align:center;border-radius:8px;padding:13px;text-decoration:none}
+
+/* Center all native modal dialogs on desktop and mobile. */
+dialog.modal, dialog#languageDialog, dialog#productDetailsDialog {
+ position:fixed !important;
+ inset:0 !important;
+ margin:auto !important;
+ height:fit-content;
+ max-width:calc(100vw - 28px) !important;
+ max-height:calc(100vh - 28px) !important;
+ max-height:calc(100dvh - 28px) !important;
+ box-sizing:border-box;
+ overflow:auto;
+ transform:none !important;
+}
+dialog:not([open]){display:none !important}
