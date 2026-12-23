@@ -184,6 +184,7 @@ Please contact me.
         get("accounts").open = false;
         get("rateList").replaceChildren();
         get("dealerList").replaceChildren();
+        get("dailyWhatsAppList").replaceChildren();
         get("dashboardMessage").textContent = "";
         get("dashboardTitle").textContent = "DASHBOARD";
         dealer.onchange = null;
@@ -236,6 +237,28 @@ Please contact me.
         get("adminPanel").hidden = !admin;
         const names = new Map(dealers.map(row => [row.id, row.username]));
         if (admin) {
+            const daily = get("dailyWhatsAppList");
+            daily.replaceChildren();
+            const today = new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"});
+            for (const row of dealers) {
+                const phone = row.contact?.phone || "";
+                const assigned = rates.filter(rate => rate.dealer_id === row.id);
+                const item = element("div","","rate-item");
+                item.append(element("strong",row.contact?.shop_name || row.username));
+                if (!/^[6-9]\d{9}$/.test(phone) || !assigned.length) {
+                    item.append(element("small","मोबाइल नंबर या भाव उपलब्ध नहीं हैं।"));
+                } else {
+                    item.append(button("WhatsApp ↗",()=>{
+                        if (!token || !dashboard.open || busy) return;
+                        if (!confirm("क्या आपने "+phone+" नंबर और इस डीलर की WhatsApp अपडेट प्राप्त करने की सहमति की पुष्टि कर ली है?")) return;
+                        const lines = assigned.map(rate => "▪️ "+(rate.cement_products?.name || "सीमेंट")+" – ₹"+Number(rate.price).toLocaleString("en-IN"));
+                        const message = ["🏢 *GEHLOT CEMENT SUPPLIERS*","वंडर सीमेंट अधिकृत वितरक, बालोतरा","","🌞 सुप्रभात, प्रिय डीलर साथी!","📅 दिनांक: "+today,"","📢 *आज के सीमेंट के भाव*",...lines,"","सभी भाव प्रति बैग के अनुसार हैं।","ऑर्डर एवं अधिक जानकारी के लिए संपर्क करें।","👤 मुकेश गहलोत","📞 9414342503","📍 समदड़ी रोड, गांधीपुरा, बालोतरा, राजस्थान","","🙏 आपके सहयोग एवं विश्वास के लिए धन्यवाद।","*आपका विश्वास, हमारी पहचान।*"].join("\n");
+                        window.open("https://wa.me/91"+phone+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+                    }));
+                }
+                daily.append(item);
+            }
+            if (!dealers.length) daily.append(element("p","कोई डीलर उपलब्ध नहीं है।"));
             options(dealer, dealers, "username", "Choose dealer");
             dealer.onchange = () => {
                 const contact = dealers.find(row => row.id === dealer.value)?.contact;
