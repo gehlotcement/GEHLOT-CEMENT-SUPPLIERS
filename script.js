@@ -27,17 +27,44 @@ const products = [
 
 const productGrid = document.getElementById("productGrid");
 
-productGrid.innerHTML = products.map(product => `
-    <div class="product-card">
+productGrid.innerHTML = products.map((product,index) => `
+    <div class="product-card" data-product-index="${index}">
         <svg class="product-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${product.icon}"/></svg>
         <h3>${product.name}</h3>
-        <p>${product.description}</p>
+        <p>${product.description}</p><button type="button" class="product-detail-btn">View Details →</button>
         <a target="_blank" rel="noopener" href="https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent("Please share details and today's rate for " + product.name)}">
             Enquire on WhatsApp ↗
         </a>
     </div>
 `).join("");
 
+
+
+const productDetails = {
+ "Wonder PPC": {type:"Portland Pozzolana Cement",benefits:["Good workability","Long-term durability","Lower heat of hydration than typical OPC"],uses:"General concrete, masonry and plastering."},
+ "Wonder OPC 53 Grade": {type:"Ordinary Portland Cement – 53 Grade",benefits:["High early strength","Suitable for structural concrete","53 grade classification"],uses:"RCC, beams, columns and precast work as specified by the engineer."},
+ "Wonder Xtreme": {type:"Premium cement",benefits:["Designed for strength and durability","Suitable for a range of concrete applications"],uses:"RCC and slab work where approved by the project engineer."},
+ "Wonder Plus": {type:"Premium cement",benefits:["Designed for workability and finish","Suitable for general building applications"],uses:"Masonry, plastering and concrete as specified for the project."}
+};
+const detailDialog=document.getElementById("productDetailsDialog");
+function showProduct(index){
+ const p=products[index], d=productDetails[p.name];
+ if(!d)return;
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailType").textContent=d.type;
+ document.getElementById("detailDescription").textContent=p.description;
+ document.getElementById("detailBenefits").replaceChildren(...d.benefits.map(b=>{const li=document.createElement("li");li.textContent=b;return li;}));
+ document.getElementById("detailUses").textContent=d.uses;
+ document.getElementById("detailEnquiry").href="https://wa.me/"+BUSINESS_PHONE+"?text="+encodeURIComponent("Please share today's price and availability for "+p.name);
+ detailDialog.showModal();
+}
+productGrid.addEventListener("click",e=>{
+ if(e.target.closest("a"))return;
+ const card=e.target.closest("[data-product-index]");
+ if(card)showProduct(Number(card.dataset.productIndex));
+});
+document.getElementById("detailClose").addEventListener("click",()=>detailDialog.close());
+detailDialog.addEventListener("click",e=>{if(e.target===detailDialog)detailDialog.close();});
 
 // MOBILE MENU
 
