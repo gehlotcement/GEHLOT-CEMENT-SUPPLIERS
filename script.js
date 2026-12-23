@@ -5,18 +5,18 @@ const BUSINESS_PHONE = "919414342503";
 const products = [
     {
         name: "Wonder Cement",
-        icon: "◈",
-        description: "Quality cement for reliable construction."
+        icon: "M7 3h10l-1 3c2 2 3 5 3 9v5l1 1H4l1-1v-5c0-4 1-7 3-9L7 3ZM8 6h8M5.8 11h12.4M5 17h14M10 14h4",
+        description: "For everyday building projects."
     },
     {
         name: "Wonder OPC",
-        icon: "◆",
-        description: "Ask us about availability and specifications."
+        icon: "m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5",
+        description: "Ordinary Portland Cement."
     },
     {
         name: "Wonder PPC",
-        icon: "✦",
-        description: "Contact our team for current product details."
+        icon: "M2 10 12 2l10 8M5 8v13h14V8M9 21v-8h6v8",
+        description: "Portland Pozzolana Cement."
     }
 ];
 
@@ -24,11 +24,11 @@ const productGrid = document.getElementById("productGrid");
 
 productGrid.innerHTML = products.map(product => `
     <div class="product-card">
-        <div class="product-icon">${product.icon}</div>
+        <svg class="product-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${product.icon}"/></svg>
         <h3>${product.name}</h3>
         <p>${product.description}</p>
-        <a target="_blank" href="https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent("Please share details and today's rate for " + product.name)}">
-            ENQUIRE NOW ↗
+        <a target="_blank" rel="noopener" href="https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent("Please share details and today's rate for " + product.name)}">
+            Enquire on WhatsApp ↗
         </a>
     </div>
 `).join("");
@@ -36,16 +36,22 @@ productGrid.innerHTML = products.map(product => `
 
 // MOBILE MENU
 
-document.getElementById("menuBtn").onclick = () => {
-    document.getElementById("nav").classList.toggle("active");
-};
-
-document.querySelectorAll("#nav a").forEach(link => {
-    link.onclick = () => {
-        document.getElementById("nav").classList.remove("active");
-    };
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+function setMenu(open) {
+    nav.classList.toggle("active",open);
+    menuBtn.setAttribute("aria-expanded",String(open));
+}
+menuBtn.onclick = () => setMenu(!nav.classList.contains("active"));
+document.addEventListener("click",event => {
+    if (!menuBtn.contains(event.target)) setMenu(false);
 });
-
+document.addEventListener("keydown",event => {
+    if (event.key === "Escape" && nav.classList.contains("active")) {
+        setMenu(false);
+        menuBtn.focus();
+    }
+});
 
 // CUSTOMER ENQUIRY FORM
 
