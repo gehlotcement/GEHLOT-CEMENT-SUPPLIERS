@@ -381,3 +381,33 @@ body:has(dialog[open]) { overflow: hidden; }
     .registration .tag { letter-spacing: 1.5px; }
     .rate-item > .dealer-info { flex-basis: 100%; }
 }
+
+/* Refined business theme */
+:root{--bg:#f7f7f5;--panel:#fff;--green:#b4232c;--white:#22262c;--muted:#5c6570;--border:#dfe2e5}
+body{font-family:"DM Sans",Arial,sans-serif}
+.navbar{background:#fff;box-shadow:0 2px 12px #18202a08}
+.logo small,nav a{color:#4b5563}
+.menu-btn{color:#22262c}
+.primary-btn{background:#b4232c;color:#fff;border-color:#b4232c}
+.primary-btn:hover{background:#941c25;color:#fff}
+.secondary-btn,.outline-btn{background:#fff;color:#a51e27;border-color:#d5b4b6}
+.secondary-btn:hover,.outline-btn:hover{background:#fff2f2;border-color:#b4232c}
+.hero{color:#fff;background-image:linear-gradient(90deg,#15191eee 0%,#15191eb5 38%,#15191e30 80%),url("assets/construction.webp")}
+.hero h1 span,.hero .tag{color:#ffb8a9}
+.hero .tag::before{background:#ffb8a9}
+.hero .secondary-btn{background:#ffffff12;color:#fff;border-color:#ffffff80}
+.owner-card{background:#fff;color:#22262c;border-color:#e1e3e5;box-shadow:0 6px 24px #0002}
+.owner-card small{color:#5c6570}
+.rates-section,.about-section{background:#eeefed}
+.rate-panel,.dealer-rate-box,.rate-item{background:#fff}
+.product-card,.rate-panel,.dealer-rate-box{box-shadow:0 3px 12px #18202a06}
+.dealer-card{border-left-color:#b4232c}
+input,select,textarea{background:#fff;color:#22262c;border-color:#cbd0d5}
+.close-btn{color:#22262c}
+.modal-content{border-color:#dfe2e5;box-shadow:0 20px 60px #0003}
+#loginError,#registerError,#status.error,.rate-item .remove{color:#b4232c}
+.dealer-info .self-registered,#dealerCheck{color:#855700}
+#toast{color:#fff;border-radius:8px}
+footer{background:#fff}
+@media(max-width:850px){nav{background:#fff}}
+@media(max-width:700px){.hero{background-image:linear-gradient(115deg,#15191ef0,#15191e85 70%,#15191e40),url("assets/construction.webp")}.portal-tools>*{max-width:100%}.hero-content{max-width:100%}}
