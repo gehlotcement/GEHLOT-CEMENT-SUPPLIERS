@@ -431,3 +431,33 @@ footer{background:#fff}
 .hero h1 span,.hero .tag{color:#ffb5ae}
 .hero .tag::before{background:#ffb5ae}
 @media(max-width:700px){.hero{background:linear-gradient(110deg,#101114 5%,#151519e8 48%,#15151960 100%),linear-gradient(135deg,#19191e 45%,#b4232c 45%,#721521 65%,#19191e 65%,#19191e 76%,#a51e27 76%) !important}}
+
+/* Navy business portal */
+:root{--bg:#eef2f6;--panel:#fff;--green:#245a91;--white:#142b46;--muted:#52647a;--border:#dce4ed}
+body{background:var(--bg)}
+.navbar{background:#fff}
+.logo span,.logo-icon,.text-link,.product-card a,.contact-info a{color:#245a91}
+.primary-btn{background:#245a91;color:#fff;border-color:#245a91}
+.primary-btn:hover{background:#173d67}
+.secondary-btn,.outline-btn{background:#fff;color:#245a91;border-color:#b8c9db}
+.secondary-btn:hover,.outline-btn:hover{background:#eaf2fa;border-color:#245a91}
+.hero{margin:24px var(--side) 0;border:0;border-radius:22px;min-height:390px;padding:54px 5%;overflow:hidden;background:radial-gradient(ellipse at 90% 10%,#3b6896 0%,transparent 55%),linear-gradient(120deg,#10243c,#193b60) !important}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 55px,#ffffff08 56px 57px);mask-image:linear-gradient(90deg,transparent 30%,black)}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero h1{font-size:clamp(38px,5vw,68px);color:#fff}
+.hero h1 span,.hero .tag{color:#a9d5ff}
+.hero .tag::before{background:#a9d5ff}
+.hero .primary-btn{background:#fff;color:#142b46;border-color:#fff}
+.hero .secondary-btn{background:#ffffff12;color:#fff}
+.hero .owner-card{right:5%;bottom:24px}
+.quick-access{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px var(--side) 0}
+.quick-tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;color:#142b46;box-shadow:0 4px 14px #142b4608;transition:transform .18s,border-color .18s}
+.quick-tile:hover{transform:translateY(-3px);border-color:#245a91}
+.quick-tile svg{width:27px;height:27px;color:#245a91}
+.quick-tile strong{font-size:16px}
+.quick-tile small{color:#52647a;font-size:13px}
+.rates-section,.about-section{background:#e4ebf3}
+.dealer-card{border-left-color:#245a91}
+#toast{background:#245a91}
+@media(max-width:700px){.hero{margin:14px var(--side) 0;padding:28px 22px 18px;min-height:365px;gap:30px;border-radius:16px}.quick-access{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:14px}.quick-tile{padding:15px}.quick-tile strong{font-size:14px}.hero .owner-card{align-self:flex-end}.hero h1{font-size:clamp(34px,9vw,48px)}}
+@media(prefers-reduced-motion:reduce){.quick-tile{transition:none}}
