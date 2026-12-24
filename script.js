@@ -66,6 +66,27 @@ productGrid.addEventListener("click",e=>{
 document.getElementById("detailClose").addEventListener("click",()=>detailDialog.close());
 detailDialog.addEventListener("click",e=>{if(e.target===detailDialog)detailDialog.close();});
 
+// Track visible cards immediately, but play the intro only after the first language choice.
+(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.getElementById("languageDialog").addEventListener("close", () => {
+        document.querySelector("main").classList.add("intro");
+    }, { once: true });
+
+    // Elements are visible by default, even without IntersectionObserver.
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            entry.target.classList.add("arrived");
+        }
+    }, { rootMargin: "0px 0px 24px" });
+    document.querySelectorAll(
+        ".quick-tile, .product-card, .rate-grid > *, .dealer-card, .about-section, .contact-panel > *"
+    ).forEach(element => observer.observe(element));
+})();
+
 // MOBILE MENU
 
 const menuBtn = document.getElementById("menuBtn");
